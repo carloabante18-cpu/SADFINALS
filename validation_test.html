@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Test</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <h1>Email and Phone Validation Test</h1>
+    <button onclick="testValidation()">Test Validation</button>
+    
+    <script>
+        function testValidation() {
+            Swal.fire({
+                title: 'Test Email and Phone Validation',
+                html: `
+                    <input id="test-email" class="swal2-input" placeholder="Enter email">
+                    <input id="test-phone" class="swal2-input" placeholder="Enter phone">
+                `,
+                confirmButtonText: 'Validate',
+                preConfirm: () => {
+                    const email = document.getElementById('test-email').value;
+                    const phone = document.getElementById('test-phone').value;
+                    
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    const phoneRegex = /^(09|\+639)\d{9}$/;
+                    
+                    const errors = [];
+                    
+                    if (!email) {
+                        errors.push('Email is required');
+                    } else if (!emailRegex.test(email)) {
+                        errors.push('Invalid email format');
+                    }
+                    
+                    if (!phone) {
+                        errors.push('Phone is required');
+                    } else if (!phoneRegex.test(phone.replace(/\s|-/g, ''))) {
+                        errors.push('Invalid phone format. Use 09xxxxxxxxx or +639xxxxxxxxx');
+                    }
+                    
+                    if (errors.length > 0) {
+                        Swal.showValidationMessage(errors.join('<br>'));
+                        return false;
+                    }
+                    
+                    return { email, phone };
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire('Success!', 'Email and phone are valid!', 'success');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
